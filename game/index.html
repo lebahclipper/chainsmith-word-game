@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHAINSMITH — Forge the Longest Word Chain</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">
+      <div class="logo">⚒ CHAINSMITH</div>
+      <div class="tagline">Forge words into a chain. Mind the last letter.</div>
+    </div>
+    <div class="scorebox">
+      <div class="score-label">SCORE</div>
+      <div id="score" class="score-value">0</div>
+      <div class="best-line">Best <span id="best">0</span> · Words <span id="forged-count">0</span></div>
+    </div>
+  </header>
+
+  <div id="timer-wrap">
+    <div id="timer-fill"></div>
+    <div id="timer-text">90s</div>
+  </div>
+
+  <section id="anvil">
+    <div class="anvil-label">ON THE ANVIL</div>
+    <div id="anvil-word">FORGE</div>
+    <div id="required-badge">Next word must start with <b>E</b></div>
+    <div id="streak-line">🔥 Streak <b id="streak">0</b> <span id="multiplier"></span></div>
+  </section>
+
+  <section id="commission" class="hidden">
+    <div class="commission-label">⭐ MASTER COMMISSION <span id="commission-timer"></span></div>
+    <div id="commission-clue"></div>
+    <div class="commission-note">Answer the clue to forge it — the chain rule is waived. +100 pts, +5s.</div>
+  </section>
+
+  <section id="input-row">
+    <input id="word-input" type="text" autocomplete="off" autocapitalize="characters"
+      spellcheck="false" placeholder="Type a word, press Enter…" maxlength="24">
+    <button id="forge-btn" type="button">FORGE ⚒</button>
+    <button id="hint-btn" type="button" title="Show one valid word (−15 pts)">HINT −15</button>
+  </section>
+
+  <section id="letter-pad" aria-label="Letter pad"></section>
+
+  <div id="feedback" class="feedback"></div>
+
+  <section id="chain-panel">
+    <div class="chain-label">THE CHAIN</div>
+    <div id="chain-strip"></div>
+  </section>
+
+  <footer>
+    <span>90 seconds · every word adds +2s · a wrong word costs 3s</span>
+    <span>LOOP word +50 · daredevil finish +25 · commission +100</span>
+  </footer>
+</div>
+
+<div id="screen-start" class="overlay">
+  <div class="panel">
+    <div class="panel-kicker">A WORD GAME IN 90 SECONDS</div>
+    <h1>⚒ CHAINSMITH</h1>
+    <p class="panel-sub">Forge words into a chain. Mind the last letter.</p>
+    <div class="howto">
+      <h2>HOW TO PLAY</h2>
+      <ol>
+        <li>The anvil shows a word. Type a word that starts with its <b>last letter</b> and press <b>Enter</b> — or tap the letters below.</li>
+        <li>Every valid word is forged: <b>+2 seconds</b> on the forge clock and points for its length.</li>
+        <li><b>LOOP word</b> — a word that starts <i>and</i> ends with the same letter, like RADAR or LEVEL: <b>+50 pts, +5s</b>.</li>
+        <li><b>DAREDEVIL finish</b> — end a word in J, Q, X or Z for <b>+25 pts</b>; the next link turns <b>WILD</b> and any word counts.</li>
+        <li><b>MASTER COMMISSION</b> — every 5 words the forge posts a clue. Answer it (chain rule waived) for <b>+100 pts, +5s</b>.</li>
+        <li>Consecutive words build a <b>streak</b>: ×1.5 from 3 in a row, ×2 from 6. A wrong word breaks it and costs 3s.</li>
+        <li>When the clock hits zero, the round ends. How long can you keep the chain alive?</li>
+      </ol>
+      <h2>CONTROLS</h2>
+      <p><b>Keyboard:</b> type letters, <b>Enter</b> to forge, <b>Backspace</b> to edit. <b>Mouse:</b> tap the letter pad, the FORGE button, or HINT for one valid word (−15 pts). <b>R</b> restarts after a round.</p>
+    </div>
+    <button id="start-btn" type="button">START FORGING ⚒</button>
+    <p class="panel-note">2,100+ words in the forge book · no install · no network · one round, 90 seconds</p>
+  </div>
+</div>
+
+<div id="screen-end" class="overlay hidden">
+  <div class="panel">
+    <div class="panel-kicker">THE FORGE COOLS</div>
+    <h1>ROUND OVER</h1>
+    <div id="end-score" class="end-score">0</div>
+    <div id="end-stats"></div>
+    <div id="end-chain"></div>
+    <button id="again-btn" type="button">FORGE AGAIN (R)</button>
+    <p class="panel-note">Tip: loop words (RADAR, LEVEL) and daredevil finishes (ending in J, Q, X, Z) are where the big points hide.</p>
+  </div>
+</div>
+
+<div id="selftest" class="hidden"></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
